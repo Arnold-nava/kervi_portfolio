@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #e4a8ea;
+    color: #ffffff;
+    padding-top: 90px;
+}
+
+/* Navbar (Keep consistent with Home/About) */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 90px;
+    background: rgba(18, 18, 18, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo img { height: 60px; }
+
+.nav-menu { display: flex; list-style: none; }
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    margin-left: 35px;
+    transition: 0.3s;
+}
+
+.nav-link.active { color: #ffb7ce; }
+
+/* Shop Header */
+.shop-header {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #28022c;
+}
+
+.shop-header h1 {
+    font-size: 3rem;
+    color: #ffb7ce;
+    margin-bottom: 10px;
+}
+
+/* Grid System */
+.shop-container {
+    padding: 60px 5%;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Product Card */
+.shop-card {
+    background: #1e1e1e;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.shop-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.product-image {
+    height: 250px;
+    background: #2a2a2a;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(128, 0, 128, 0.4);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.shop-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+.category-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ffb7ce;
+    color: #121212;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 20px;
+}
+
+/* Info & Buttons */
+.product-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.product-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.price {
+    font-size: 1.3rem;
+    color: #ffb7ce;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.product-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.add-cart-btn, .buy-now-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-cart-btn {
+    background: transparent;
+    border: 2px solid #ffb7ce;
+    color: #ffb7ce;
+}
+
+.buy-now-btn {
+    background: #ffb7ce;
+    color: #121212;
+}
+
+.add-cart-btn:hover {
+    background: #ffb7ce;
+    color: #121212;
+}
+
+.buy-now-btn:hover {
+    background: #ffffff;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    color: #444;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.category-filter {
+    display: flex;
+    flex-direction: column; /* Keeps them stacked */
+    align-items: center;    /* Centers the buttons in the column */
+    gap: 12px;
+    margin: 30px auto;
+    padding: 0 20px;
+    max-width: 1200px;
+}
+
+.filter-btn {
+    /* FORMAL UNIFORM SIZE */
+    width: 280px;           /* Fixed width makes them all the same size */
+    height: 45px;           /* Fixed height for vertical consistency */
+    
+    background-color: #fff;
+    border: 2px solid #ffb6c1;
+    color: #333;
+    border-radius: 8px;     /* Using the 8px radius from your reference image */
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;     /* Slightly larger for a formal look */
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    /* Center the text inside the fixed-size button */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Shadow from your reference image */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.filter-btn:hover {
+    background-color: #ffb6c1;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.filter-btn.active {
+    background-color: #ffb6c1;
+    color: white;
+    font-weight: 700;
+    border-color: #ff8fa3;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .filter-btn {
+        width: 100%;        /* On mobile, buttons take full available width */
+        max-width: 300px;   /* But they won't get too giant */
+    }
+}
+/* This removes the underline from any link wrapping a button */
+.product-buttons a, 
+.category-filter a {
+    text-decoration: none;
+}
+
+/* To be safe, apply it to all buttons and links in your shop */
+.buy-now-btn, .filter-btn {
+    text-decoration: none;
+    border: none; /* Removes default button borders if any */
+    outline: none;
+}
+
+/* Ensure the text stays the right color on the filter buttons */
+.filter-btn {
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
